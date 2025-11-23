@@ -1,59 +1,211 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎵 Bands API - Documentação
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 📋 Visão Geral
+API RESTful para gerenciamento de bandas musicais desenvolvida em Laravel.
 
-## About Laravel
+**Base URL:** `http://localhost:8000/api`
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Endpoints
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. 📜 Listar Todas as Bandas
+**GET** `/bands`
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Descrição:** Retorna todas as bandas cadastradas no sistema.
 
-## Learning Laravel
+**Resposta de Sucesso:**
+```json
+[
+  {
+    "id": 1,
+    "name": "dream theater",
+    "gender": "progressivo"
+  },
+  {
+    "id": 2,
+    "name": "megadeth", 
+    "gender": "trash metal"
+  }
+]
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 2. 🔍 Buscar Banda por ID
+**GET** `/bands/{id}`
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Parâmetros:**
+- `id` (integer, obrigatório) - ID da banda
 
-## Laravel Sponsors
+**Exemplo:** `GET /bands/1`
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+**Resposta de Sucesso:**
+```json
+{
+  "id": 1,
+  "name": "dream theater",
+  "gender": "progressivo"
+}
+```
 
-### Premium Partners
+**Resposta de Erro (404):**
+```json
+{
+  "message": "Not Found"
+}
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 3. 🎸 Buscar Bandas por Gênero
+**GET** `/bands/gender/{gender}`
 
-## Contributing
+**Parâmetros:**
+- `gender` (string, obrigatório) - Gênero musical
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+**Exemplo:** `GET /bands/gender/heavy%20metal`
 
-## Code of Conduct
+**Resposta de Sucesso:**
+```json
+[
+  {
+    "id": 3,
+    "name": "dio",
+    "gender": "heavy metal"
+  },
+  {
+    "id": 4, 
+    "name": "metallica",
+    "gender": "heavy metal"
+  }
+]
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. ➕ Criar Nova Banda
+**POST** `/bands/store`
 
-## Security Vulnerabilities
+**Headers:**
+- `Content-Type: application/json`
+- `Accept: application/json`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**Body:**
+```json
+{
+  "id": 6,
+  "name": "Iron Maiden",
+  "gender": "heavy metal"
+}
+```
 
-## License
+**Regras de Validação:**
+- `id` - numérico (opcional)
+- `name` - obrigatório, mínimo 3 caracteres
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Resposta de Sucesso:**
+```json
+{
+  "id": 6,
+  "name": "Iron Maiden",
+  "gender": "heavy metal"
+}
+```
+
+## 🎯 Exemplos de Uso
+
+### Usando cURL:
+```bash
+# Buscar todas as bandas
+curl -X GET http://localhost:8000/api/bands
+
+# Buscar banda por ID
+curl -X GET http://localhost:8000/api/bands/1
+
+# Buscar por gênero
+curl -X GET "http://localhost:8000/api/bands/gender/heavy%20metal"
+
+# Criar nova banda
+curl -X POST http://localhost:8000/api/bands/store \
+  -H "Content-Type: application/json" \
+  -d '{"id": 6, "name": "Iron Maiden", "gender": "heavy metal"}'
+```
+
+### Usando JavaScript Fetch:
+```javascript
+// Buscar todas as bandas
+const response = await fetch('http://localhost:8000/api/bands');
+const bands = await response.json();
+
+// Criar nova banda
+const newBand = await fetch('http://localhost:8000/api/bands/store', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    id: 6,
+    name: 'Iron Maiden',
+    gender: 'heavy metal'
+  })
+});
+```
+
+## 📊 Dados Existentes
+
+A API vem com 5 bandas pré-cadastradas:
+
+| ID | Nome | Gênero |
+|----|------|---------|
+| 1 | dream theater | progressivo |
+| 2 | megadeth | trash metal |
+| 3 | dio | heavy metal |
+| 4 | metallica | heavy metal |
+| 5 | barões da pisadinha | tecno forró |
+
+## ⚠️ Códigos de Status HTTP
+
+- `200` - Sucesso
+- `201` - Criado com sucesso
+- `404` - Banda não encontrada
+- `422` - Erro de validação
+- `500` - Erro interno do servidor
+
+## 🔧 Configuração do Projeto
+
+### Pré-requisitos:
+- PHP 8.0+
+- Laravel 10+
+- Composer
+
+### Instalação:
+```bash
+# Clonar projeto
+git clone https://github.com/OsmarBaia/dio-laravel-api
+
+# Instalar dependências
+composer install
+
+# Executar servidor
+php artisan serve
+```
+
+### Estrutura do Controller:
+```php
+BandController.php
+├── getAll() - GET /bands
+├── getById($id) - GET /bands/{id}
+├── getBandsByGender($gender) - GET /bands/gender/{gender}
+├── store(Request $request) - POST /bands/store
+└── getBands() - Método protegido com dados mock
+```
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Backend:** Laravel 10
+- **PHP:** 8.0+
+- **Testes:** Bruno, Postman, Insomnia
+- **Formato de Dados:** JSON
+
+## 📝 Notas Importantes
+
+1. Os dados estão atualmente mockados no método `getBands()`
+2. Para produção, recomenda-se implementar:
+   - Banco de dados real
+   - Autenticação
+   - Paginação
+   - Cache
+3. O endpoint `store` atualmente retorna os dados validados, mas não persiste
